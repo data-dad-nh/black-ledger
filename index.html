@@ -124,7 +124,7 @@ function person(o){const w=o.w||1,g=new T.Group(),sk=MB(o.skin||0xc79a76,.55,NZ,
  const hip=new T.Group();hip.position.y=.95;g.add(hip);
  const legs=[-1,1].map(s=>{const t=limb(.46,.09*w,pa,[.8,.9,1,1.08,1.1]),k=limb(.46,.07*w,pa,[.62,.75,.95,1.05,.85]);
   const up=new T.Mesh(new T.SphereGeometry(.075*w,12,10),sh);up.scale.set(.85,.55,1.9);up.position.set(0,-.465,.08);
-  const so=new T.Mesh(new T.BoxGeometry(.1*w,.025,.27),sole);so.position.set(0,-.5,.07);k.add(up,so);
+  k.add(up);
   t.position.x=s*.1*w;k.position.y=-.46;t.add(k);t.userData.k=k;hip.add(t);return t});
  const pel=new T.Mesh(new T.CylinderGeometry(.2,.2,.2,14),pa);pel.scale.set(w,1,.65);hip.add(pel);
  const tp=[[.19,-.02],[.18,.14],[.2,.3],[.225,.46],[.2,.58],[.1,.64],[.05,.67]].map(([r,y])=>new T.Vector2(r*(o.hood?1.06:1),y));
