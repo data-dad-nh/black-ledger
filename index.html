@@ -116,7 +116,7 @@ function cvs(n,fn){const c=document.createElement('canvas');c.width=c.height=n;f
 const NZ=cvs(128,(g,z)=>{g.fillStyle='#808080';g.fillRect(0,0,z,z);for(let i=0;i<5000;i++){const v=90+Math.random()*90|0;g.fillStyle=`rgb(${v},${v},${v})`;g.fillRect(Math.random()*z,Math.random()*z,2,2)}});NZ.repeat.set(2,2);
 const KN=cvs(64,(g,z)=>{g.fillStyle='#707070';g.fillRect(0,0,z,z);for(let x=0;x<z;x+=4){g.fillStyle='#c8c8c8';g.fillRect(x,0,2,z)}});KN.repeat.set(6,4);
 const TW=cvs(64,(g,z)=>{g.fillStyle='#707070';g.fillRect(0,0,z,z);g.strokeStyle='#c0c0c0';g.lineWidth=2;for(let i=-z;i<2*z;i+=5){g.beginPath();g.moveTo(i,z);g.lineTo(i+z,0);g.stroke()}});TW.repeat.set(5,5);
-const MB=(c,r,b,k)=>{const m=new T.MeshStandardMaterial({color:c,roughness:r});if(b){m.bumpMap=b;m.bumpScale=k}return m};
+const MB=(c,r)=>new T.MeshStandardMaterial({color:c,roughness:r});
 function limb(len,r,m,k){const g=new T.Group(),p=k.map((f,i)=>new T.Vector2(r*f,-len+len*i/(k.length-1)));
  const a=new T.Mesh(new T.SphereGeometry(r*k[k.length-1],14,10),m),b=new T.Mesh(new T.SphereGeometry(r*k[0],14,10),m);b.position.y=-len;
  g.add(new T.Mesh(new T.LatheGeometry(p,16),m),a,b);return g}
