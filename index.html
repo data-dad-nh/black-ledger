@@ -175,46 +175,49 @@ function person(o){const w=o.w||1,g=new T.Group(),sk=MB(o.skin||0xc79a76,.55,NZ,
  const legs=[-1,1].map(s=>{const t=limb(.46,.09*w,pa,[.8,.9,1,1.08,1.1]),k=limb(.46,.07*w,pa,[.62,.75,.95,1.05,.85]);
   const up=new T.Mesh(new T.SphereGeometry(.075*w,12,10),sh);up.scale.set(.85,.55,1.9);up.position.set(0,-.465,.08);
   k.add(up);
-  t.position.x=s*.1*w;k.position.y=-.46;t.add(k);t.userData.k=k;hip.add(t);return t});
- const pel=new T.Mesh(new T.CylinderGeometry(.2,.2,.2,14),pa);pel.scale.set(w,1,.65);hip.add(pel);
- const tp=[[.19,-.02],[.18,.14],[.2,.3],[.225,.46],[.2,.58],[.1,.64],[.05,.67]].map(([r,y])=>new T.Vector2(r*(o.hood?1.06:1),y));
- const tor=new T.Mesh(new T.LatheGeometry(tp,18),co);tor.scale.set(w,1,.62);hip.add(tor);
- [-1,1].forEach(s=>{const sp=new T.Mesh(new T.SphereGeometry(.07*w,12,10),co);sp.position.set(s*.27*w,.54,0);hip.add(sp)});
+  t.position.x=s*(o.f?.105:.1)*w;k.position.y=-.46;t.add(k);t.userData.k=k;hip.add(t);return t});
+ const pel=new T.Mesh(new T.CylinderGeometry(.2,o.f?.23:.2,.2,14),pa);pel.scale.set(w,1,.65);hip.add(pel);
+ const tp=(o.f?[[.2,-.06],[.205,.03],[.15,.2],[.185,.36],[.175,.47],[.14,.58],[.085,.64],[.045,.67]]:[[.19,-.02],[.18,.14],[.2,.3],[.225,.46],[.2,.58],[.1,.64],[.05,.67]]).map(([r,y])=>new T.Vector2(r*(o.hood?1.06:1),y));
+ const tor=new T.Mesh(new T.LatheGeometry(tp,18),co);tor.scale.set(w,1,o.f?.7:.62);hip.add(tor);
+ if(o.f)[-1,1].forEach(s=>{const bu=new T.Mesh(new T.SphereGeometry(.07,12,10),co);bu.scale.set(1,.95,.9);bu.position.set(s*.075,.37,.1);hip.add(bu)});
+ [-1,1].forEach(s=>{const sp=new T.Mesh(new T.SphereGeometry((o.f?.055:.07)*w,12,10),co);sp.position.set(s*(o.f?.22:.27)*w,.54,0);hip.add(sp)});
  if(o.hood){const hb=new T.Mesh(new T.SphereGeometry(.12,12,8),co);hb.scale.set(1.35*w,.75,.8);hb.position.set(0,.64,-.1);hip.add(hb);
   const pk=new T.Mesh(new T.BoxGeometry(.3*w,.13,.05),MB(0x30343c,.9,KN,.5));pk.position.set(0,.14,.135);hip.add(pk);
   [-1,1].forEach(s=>{const d=new T.Mesh(new T.CylinderGeometry(.008,.008,.14,5),MT(0xd8d4c8));d.position.set(s*.045,.5,.14);hip.add(d)})}
- const arms=[-1,1].map(s=>{const u=limb(.3,.06*w,co,[.78,.9,1,1.08,1.02]),l=limb(.28,.05*w,o.sleeve?co:sk,[.62,.72,.9,1.02,.95]),h=new T.Mesh(new T.SphereGeometry(.048*w,10,8),sk);
-  h.scale.set(.85,1.25,.6);h.position.y=-.33;l.add(h);u.position.set(s*.29*w,.54,0);l.position.y=-.3;l.rotation.x=-.35;u.add(l);hip.add(u);return u});
- const nk=new T.Mesh(new T.CylinderGeometry(.05,.06,.12,10),sk);nk.position.y=.66;hip.add(nk);
- const hd=new T.Group();hd.position.y=.8;const sc=new T.Mesh(new T.SphereGeometry(.12,20,16),sk);sc.scale.set(1,1.18,1.05);hd.add(sc);
- const jw=new T.Mesh(new T.SphereGeometry(.095,16,12),sk);jw.scale.set(1,.9,1);jw.position.set(0,-.055,.015);hd.add(jw);
+ const arms=[-1,1].map(s=>{const u=limb(.3,(o.f?.05:.06)*w,co,[.78,.9,1,1.08,1.02]),l=limb(.28,(o.f?.042:.05)*w,o.sleeve?co:sk,[.62,.72,.9,1.02,.95]),h=new T.Mesh(new T.SphereGeometry((o.f?.04:.048)*w,10,8),sk);
+  h.scale.set(.85,1.25,.6);h.position.y=-.33;l.add(h);u.position.set(s*(o.f?.235:.29)*w,.54,0);u.rotation.z=o.f?s*.07:0;l.position.y=-.3;l.rotation.x=-.35;u.add(l);hip.add(u);return u});
+ const nk=new T.Mesh(new T.CylinderGeometry(o.f?.04:.05,o.f?.05:.06,.12,10),sk);nk.position.y=.66;hip.add(nk);
+ const hd=new T.Group();hd.position.y=.8;if(o.f)hd.scale.setScalar(.94);const sc=new T.Mesh(new T.SphereGeometry(.12,20,16),sk);sc.scale.set(1,1.18,1.05);hd.add(sc);
+ const jw=new T.Mesh(new T.SphereGeometry(.095,16,12),sk);jw.scale.set(o.f?.9:1,.9,1);jw.position.set(0,-.055,.015);hd.add(jw);
  const sec=(p0,p1,t0,t1)=>{const m=new T.Mesh(new T.SphereGeometry(.126,16,8,p0,p1-p0,t0,t1-t0),hair);m.scale.set(1,1.18,1.07);m.position.y=.005;hd.add(m)},F=Math.PI/2;
  if(o.thin){const st=new T.Mesh(new T.SphereGeometry(.1255,16,8,0,Math.PI*2,0,.6),MB(0x9a7658,.9,NZ,.6));st.scale.set(1,1.18,1.07);st.position.y=.005;hd.add(st);
   sec(F+1.3,F+2*Math.PI-1.3,.6,1.55)}
  else{sec(F-1,F+1,0,1);sec(F+1,F+2*Math.PI-1,0,1.55)}
- if(o.long){const b=new T.Mesh(new T.CylinderGeometry(.13,.1,.34,12),hair);b.scale.z=.8;b.position.set(0,-.1,-.045);hd.add(b)}
+ if(o.long){const b=new T.Mesh(new T.CylinderGeometry(.135,.11,.5,14),hair);b.scale.z=.8;b.position.set(0,-.19,-.05);hd.add(b);
+  [-1,1].forEach(s=>{const cu=new T.Mesh(new T.SphereGeometry(.07,10,8),hair);cu.scale.set(.55,2.4,.9);cu.position.set(s*.12,-.08,-.01);hd.add(cu)})}
  if(o.beard){const b=new T.Mesh(new T.SphereGeometry(.09,14,10),hair);b.scale.set(1.15,.85,.9);b.position.set(0,-.075,.055);hd.add(b);
   const mu=new T.Mesh(new T.BoxGeometry(.07,.018,.025),hair);mu.position.set(0,-.03,.118);hd.add(mu);
   const mo=new T.Mesh(new T.BoxGeometry(.045,.008,.01),MT(0x3a1f1c,.6));mo.position.set(0,-.05,.131);hd.add(mo);
   [-1,1].forEach(s=>{const sb=new T.Mesh(new T.BoxGeometry(.012,.07,.05),hair);sb.position.set(s*.112,-.03,.02);hd.add(sb)})}
  const ns=new T.Mesh(new T.SphereGeometry(.02,10,8),sk);ns.scale.set(1,1.3,1.1);ns.position.set(0,-.012,.122);hd.add(ns);
+ if(o.f){const lp=new T.Mesh(new T.SphereGeometry(.022,10,8),MT(0xb04a58,.4));lp.scale.set(1.6,.5,.5);lp.position.set(0,-.048,.108);hd.add(lp)}
  [-1,1].forEach(s=>{const e=new T.Group();e.position.set(s*.04,.03,.105);
   const ew=new T.Mesh(new T.SphereGeometry(.019,12,10),MT(0xe8e4dc,.3));ew.scale.z=.65;
   const ir=new T.Mesh(new T.CircleGeometry(.0095,14),MT(o.eye||0x222222,.25));ir.position.z=.0125;
   const pu=new T.Mesh(new T.CircleGeometry(.0045,10),MT(0x050505,.2));pu.position.z=.0128;e.add(ew,ir,pu);hd.add(e);
-  const br=new T.Mesh(new T.BoxGeometry(.045,.01,.012),hair);br.position.set(s*.042,.06,.108);br.rotation.z=-s*.12;hd.add(br);
+  const br=new T.Mesh(new T.BoxGeometry(o.f?.04:.045,o.f?.006:.01,.012),hair);if(o.f){const ls=new T.Mesh(new T.BoxGeometry(.04,.006,.01),MT(0x0a0a0a));ls.position.set(s*.04,.052,.112);hd.add(ls)}br.position.set(s*.042,.06,.108);br.rotation.z=-s*.12;hd.add(br);
   const ea=new T.Mesh(new T.SphereGeometry(.026,10,8),sk);ea.scale.z=.6;ea.position.set(s*.12,0,0);hd.add(ea)});
  hip.add(hd);
  const sd=new T.Mesh(new T.CircleGeometry(.5,16),new T.MeshBasicMaterial({color:0,transparent:true,opacity:.3}));sd.rotation.x=-Math.PI/2;sd.position.y=.02;g.add(sd);
  g.traverse(m=>{if(m.isMesh&&m.material.type!=='MeshBasicMaterial')m.castShadow=m.receiveShadow=true});
- g.userData={legs,arms};return g}
+ if(o.f)g.scale.setScalar(.93);g.userData={legs,arms};return g}
 function anim(p,mv,dt){const u=p.userData,g=u.glb;
  if(g){if(mv&&!g.on){g.on=1;g.i&&g.i.fadeOut(.25);g.w&&g.w.reset().fadeIn(.25).play()}else if(!mv&&g.on){g.on=0;g.w&&g.w.fadeOut(.25);g.i&&g.i.reset().fadeIn(.25).play()}g.mx.update(dt);return}
  u.ph=(u.ph||0)+(mv?dt*9:0);const a=mv?Math.sin(u.ph)*.7:0,br=Math.sin(performance.now()/900)*.03;
  u.legs.forEach((l,i)=>{const x=i?-a:a;l.rotation.x=x;l.userData.k.rotation.x=Math.max(0,-x)*.9});
  u.arms.forEach((m,i)=>m.rotation.x=(i?a:-a)*.8+br)}
 const P=person({coat:0x3b4048,pants:0x2d4468,shoe:0xd8d4c8,hair:0x4a3426,beard:true,thin:true,eye:0x4f8a4a,w:.88,sleeve:true,hood:true,jeans:true});const rim=new T.PointLight(0x5fb3b3,.8,9);W.add(rim);P.position.set(0,0,4);W.add(P);
-const sable=person({coat:0xd9547a,skin:0xb98866,hair:0x14101a,long:true,pants:0x20202c});sable.position.set(-10,0,-6.5);sable.rotation.y=.6;W.add(sable);
+const sable=person({coat:0xd9547a,skin:0xb98866,hair:0x14101a,long:true,f:true,pants:0x20202c});sable.position.set(-10,0,-6.5);sable.rotation.y=.6;W.add(sable);
 /* Drop rigged .glb files (with Idle and Run or Walk clips) into models/. Missing files keep the built-in figures. */
 function loadModel(url,p,sc=1){if(!T.GLTFLoader)return;new T.GLTFLoader().load(url,gl=>{const m=gl.scene;m.scale.setScalar(sc);
  p.children.forEach(c=>{if(c.type==='Group')c.visible=false});p.add(m);
