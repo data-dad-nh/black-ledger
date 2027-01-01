@@ -176,17 +176,17 @@ function person(o){const w=o.w||1,g=new T.Group(),sk=MB(o.skin||0xc79a76,.55,NZ,
   const up=new T.Mesh(new T.SphereGeometry(.075*w,12,10),sh);up.scale.set(.85,.55,1.9);up.position.set(0,-.465,.08);
   k.add(up);
   t.position.x=s*(o.f?.105:.1)*w;k.position.y=-.46;t.add(k);t.userData.k=k;hip.add(t);return t});
- const pel=new T.Mesh(new T.CylinderGeometry(.2,o.f?.23:.2,.2,14),pa);pel.scale.set(w,1,.65);hip.add(pel);
- const tp=(o.f?[[.2,-.06],[.205,.03],[.15,.2],[.185,.36],[.175,.47],[.14,.58],[.085,.64],[.045,.67]]:[[.19,-.02],[.18,.14],[.2,.3],[.225,.46],[.2,.58],[.1,.64],[.05,.67]]).map(([r,y])=>new T.Vector2(r*(o.hood?1.06:1),y));
+ const pel=new T.Mesh(new T.CylinderGeometry(.2,o.f?.23:.2,.2,14),pa);pel.scale.set(w,1,.65);if(o.f)pel.position.y=-.06;hip.add(pel);
+ const tp=(o.f?[[.215,.04],[.2,.12],[.15,.22],[.185,.37],[.2,.47],[.2,.56],[.14,.63],[.05,.68]]:[[.19,-.02],[.18,.14],[.2,.3],[.225,.46],[.2,.58],[.1,.64],[.05,.67]]).map(([r,y])=>new T.Vector2(r*(o.hood?1.06:1),y));
  const tor=new T.Mesh(new T.LatheGeometry(tp,18),co);tor.scale.set(w,1,o.f?.7:.62);hip.add(tor);
- if(o.f)[-1,1].forEach(s=>{const bu=new T.Mesh(new T.SphereGeometry(.07,12,10),co);bu.scale.set(1,.95,.9);bu.position.set(s*.075,.37,.1);hip.add(bu)});
- [-1,1].forEach(s=>{const sp=new T.Mesh(new T.SphereGeometry((o.f?.055:.07)*w,12,10),co);sp.position.set(s*(o.f?.22:.27)*w,.54,0);hip.add(sp)});
+ if(o.f)[-1,1].forEach(s=>{const bu=new T.Mesh(new T.SphereGeometry(.08,16,12),co);bu.scale.set(1.15,.9,.65);bu.position.set(s*.072,.47,.105);bu.rotation.y=s*.2;hip.add(bu)});
+ [-1,1].forEach(s=>{const sp=new T.Mesh(new T.SphereGeometry((o.f?.055:.07)*w,12,10),co);sp.position.set(s*(o.f?.2:.27)*w,.54,0);hip.add(sp)});
  if(o.hood){const hb=new T.Mesh(new T.SphereGeometry(.12,12,8),co);hb.scale.set(1.35*w,.75,.8);hb.position.set(0,.64,-.1);hip.add(hb);
   const pk=new T.Mesh(new T.BoxGeometry(.3*w,.13,.05),MB(0x30343c,.9,KN,.5));pk.position.set(0,.14,.135);hip.add(pk);
   [-1,1].forEach(s=>{const d=new T.Mesh(new T.CylinderGeometry(.008,.008,.14,5),MT(0xd8d4c8));d.position.set(s*.045,.5,.14);hip.add(d)})}
  const arms=[-1,1].map(s=>{const u=limb(.3,(o.f?.05:.06)*w,co,[.78,.9,1,1.08,1.02]),l=limb(.28,(o.f?.042:.05)*w,o.sleeve?co:sk,[.62,.72,.9,1.02,.95]),h=new T.Mesh(new T.SphereGeometry((o.f?.04:.048)*w,10,8),sk);
-  h.scale.set(.85,1.25,.6);h.position.y=-.33;l.add(h);u.position.set(s*(o.f?.235:.29)*w,.54,0);u.rotation.z=o.f?s*.07:0;l.position.y=-.3;l.rotation.x=-.35;u.add(l);hip.add(u);return u});
- const nk=new T.Mesh(new T.CylinderGeometry(o.f?.04:.05,o.f?.05:.06,.12,10),sk);nk.position.y=.66;hip.add(nk);
+  h.scale.set(.85,1.25,.6);h.position.y=-.33;l.add(h);u.position.set(s*(o.f?.21:.29)*w,.54,0);u.rotation.z=o.f?s*.09:0;l.position.y=-.3;l.rotation.x=-.35;u.add(l);hip.add(u);return u});
+ const nk=new T.Mesh(new T.CylinderGeometry(o.f?.045:.05,o.f?.055:.06,o.f?.14:.12,10),sk);nk.position.y=o.f?.665:.66;hip.add(nk);
  const hd=new T.Group();hd.position.y=.8;if(o.f)hd.scale.setScalar(.94);const sc=new T.Mesh(new T.SphereGeometry(.12,20,16),sk);sc.scale.set(1,1.18,1.05);hd.add(sc);
  const jw=new T.Mesh(new T.SphereGeometry(.095,16,12),sk);jw.scale.set(o.f?.9:1,.9,1);jw.position.set(0,-.055,.015);hd.add(jw);
  const sec=(p0,p1,t0,t1)=>{const m=new T.Mesh(new T.SphereGeometry(.126,16,8,p0,p1-p0,t0,t1-t0),hair);m.scale.set(1,1.18,1.07);m.position.y=.005;hd.add(m)},F=Math.PI/2;
